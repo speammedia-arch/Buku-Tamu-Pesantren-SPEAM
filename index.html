@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Bebas Iframe</title>
+</head>
+<body>
+  <h1>Frontend di GitHub + Backend GAS</h1>
+  <button onclick="kirimData()">Kirim Data ke GAS</button>
+  <p id="hasil"></p>
+
+  <script>
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbw5FfVWqxajt0UEHsTaWzkyefEzP0cf5Nlz2FjLlLxArRL38ni1w-cUcPSxV58UEFpl/exec";
+
+    // Contoh mengambil data saat halaman dimuat
+    fetch(GAS_URL)
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("hasil").innerText = data.pesan;
+      });
+
+    // Contoh mengirim data (POST tanpa kena blokir CORS)
+    function kirimData() {
+      const dataKirim = { nama: "Budi", email: "budi@example.com" };
+
+      fetch(GAS_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8", 
+        },
+        body: JSON.stringify(dataKirim)
+      })
+      .then(res => res.json())
+      .then(response => {
+        alert("Berhasil! Server membalas: " + JSON.stringify(response.dataDiterima));
+      })
+      .catch(err => console.error("Error:", err));
+    }
+  </script>
+</body>
+</html>
